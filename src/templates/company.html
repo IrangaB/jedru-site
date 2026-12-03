@@ -1,24 +1,58 @@
 {% extends "base.html" %}
 {% block body %}
-<section class="wrap section">
-  <div class="section-head"><span class="eyebrow">Company</span><h2>From real challenges to industry-wide solutions</h2><p>Jedru is a Sri Lanka-based software company that develops solutions inspired by real-world production requirements. From chemical consumption tracking in wash plants, to software asset management for IT teams, to rapid fashioning chart generation in knit operations, our products address challenges we encountered firsthand.</p><p style="margin-top:12px">By combining deep manufacturing knowledge with modern technology, we deliver practical, purpose-built solutions that help organisations improve efficiency, visibility and decision-making across their operations.</p></div>
-  <div class="features">
-    <div class="feature"><h4>Practical first</h4><p>Every feature exists because someone on a floor asked for it. We measure success by hours saved per shift, not by feature counts.</p></div>
-    <div class="feature"><h4>Pricing that fits</h4><p>Every quote is designed around your size and budget — the right solution at the lowest price we can make it — with a real free trial while you decide. <a href="{{ base }}quote/">Get a tailored quote</a>.</p></div>
-    <div class="feature"><h4>Support that answers</h4><p>Email and WhatsApp support in English and Sinhala during Sri Lanka business hours, with priority support on annual plans.</p></div>
+<section class="page-hero">
+  <div class="wrap">
+    <span class="eyebrow">Company</span>
+    <h1>We turn real business problems into working software</h1>
+    <p class="lede">Jedru is a Sri Lanka-based solution-building company. We design, build and support software for organisations in every sector, from small teams to multi-site groups.</p>
   </div>
 </section>
-<section class="wrap section tight" id="contact">
-  <div class="section-head"><span class="eyebrow">Contact</span><h2>Talk to us</h2><p>Sales questions, demos for your team, enterprise or self-hosted deployments. We reply within one business day.</p></div>
-  <form class="form" id="contact-form" novalidate>
-    <div class="two"><label class="field" for="c-name">Name<input id="c-name" name="name" required minlength="2" maxlength="80" pattern="[A-Za-zÀ-ɏ඀-෿஀-௿ .'\-]+" title="Letters and spaces only" autocomplete="name" data-msg="Please enter your name (letters only)."></label><label class="field" for="c-company">Company<input id="c-company" name="company" maxlength="120" autocomplete="organization"></label></div>
-    <div class="two"><label class="field" for="c-email">Work email<input id="c-email" name="email" type="email" required maxlength="120" autocomplete="email" pattern="[^@\s]+@[^@\s]+\.[A-Za-z]{2,}" data-msg="Please enter a valid work email, e.g. name@company.com."></label><label class="field" for="c-product">Product<select id="c-product" name="product"><option>Vortex</option><option>iMonitor</option><option>Craft Studio</option><option>Enterprise / self-hosted</option><option>Other</option></select></label></div>
-    <label class="field" for="c-msg">Message<textarea id="c-msg" name="message" rows="5" required minlength="10" maxlength="2000" data-msg="Tell us a little more (at least 10 characters)."></textarea></label>
-    <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
-    <div><button class="btn btn-primary" type="submit">Send</button></div>
-    <p id="contact-done" hidden style="color:var(--ok);font-weight:600">Thanks — your message is on its way to support@jedru.com. We reply within one business day.</p>
-    <p id="contact-error" hidden style="color:#b42318;font-weight:600"></p>
-    <p class="muted" style="font-size:14px">Or email <a href="mailto:support@jedru.com">support@jedru.com</a></p>
-  </form>
+
+<section class="section tight">
+  <div class="wrap split">
+    <div class="prose-lg reveal">
+      <p>We started by solving challenges we encountered firsthand: chemical consumption tracking in wash plants, software usage insight for IT teams, rapid fashioning charts for knit operations, Time &amp; Action control for apparel orders. Those solutions became our products.</p>
+      <p>Today we bring the same approach to any organisation. We learn how your people work, then build practical, purpose-built software (custom systems, automation, integrations and dashboards) that improves efficiency, visibility and decision-making across your operations.</p>
+    </div>
+    <div class="product-list reveal">
+      {% for p in products %}<a href="{{ base }}{{ p.url }}/" style="--pc:{{ p.color }};--pt:{{ p.tint }}"><span class="picon">{{ p.abbr }}</span><span><b>{{ p.name }}</b><small>{{ p.category }}</small></span><i aria-hidden="true">→</i></a>{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section band">
+  <div class="wrap">
+    <div class="section-head reveal"><span class="eyebrow">How we work</span><h2>What you can expect from us</h2></div>
+    <div class="values">
+      <div class="value reveal"><span class="vic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg></span><h4>Practical first</h4><p>Every feature exists because someone doing the work asked for it. We measure success by time saved and problems solved, not by feature counts.</p></div>
+      <div class="value reveal"><span class="vic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span><h4>Pricing that fits</h4><p>Every quote is designed around your size and budget, with a real free trial while you decide. <a href="{{ base }}quote/">Get a tailored quote</a>.</p></div>
+      <div class="value reveal"><span class="vic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><h4>Support that answers</h4><p>Email and WhatsApp support in English and Sinhala during Sri Lanka business hours, with priority support on annual plans.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="wrap grid-form">
+    <div class="section-head">
+      <span class="eyebrow">Contact</span><h2>Talk to us</h2>
+      <p>New projects, product demos, enterprise or self-hosted deployments. We reply within one business day.</p>
+      <dl class="contact-points">
+        <div><dt>Sales &amp; support</dt><dd><a href="mailto:support@jedru.com">support@jedru.com</a></dd></div>
+        <div><dt>Security questionnaires</dt><dd><a href="mailto:security@jedru.com">security@jedru.com</a></dd></div>
+        <div><dt>Languages</dt><dd>English, Sinhala</dd></div>
+      </dl>
+    </div>
+    <div class="form-card">
+      <form class="form" id="contact-form" novalidate>
+        <div class="two"><label class="field" for="c-name">Name<input id="c-name" name="name" required minlength="2" maxlength="80" pattern="[A-Za-zÀ-ɏ඀-෿஀-௿ .'\-]+" title="Letters and spaces only" autocomplete="name" data-msg="Please enter your name (letters only)."></label><label class="field" for="c-company">Company<input id="c-company" name="company" maxlength="120" autocomplete="organization"></label></div>
+        <div class="two"><label class="field" for="c-email">Work email<input id="c-email" name="email" type="email" required maxlength="120" autocomplete="email" pattern="[^@\s]+@[^@\s]+\.[A-Za-z]{2,}" data-msg="Please enter a valid work email, e.g. name@company.com."></label><label class="field" for="c-product">Product<select id="c-product" name="product"><option>Custom solution / new project</option><option>Vortex</option><option>iMonitor</option><option>Craft Studio</option><option>RapidAction</option><option>Enterprise / self-hosted</option><option>Other</option></select></label></div>
+        <label class="field" for="c-msg">Message<textarea id="c-msg" name="message" rows="5" required minlength="10" maxlength="2000" data-msg="Tell us a little more (at least 10 characters)."></textarea></label>
+        <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+        <button class="btn btn-primary btn-lg btn-block" type="submit">Send message</button>
+        <p id="contact-done" class="form-ok" hidden>Thanks, your message is on its way to support@jedru.com. We reply within one business day.</p>
+        <p id="contact-error" class="form-err" hidden></p>
+      </form>
+    </div>
+  </div>
 </section>
 {% endblock %}

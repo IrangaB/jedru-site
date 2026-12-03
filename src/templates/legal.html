@@ -1,10 +1,18 @@
 {% extends "base.html" %}
 {% block body %}
-<section class="wrap section">
-  <div class="section-head"><span class="eyebrow">Legal</span><h2>{{ title }}</h2><p>Last updated {{ updated }}. Governing law: Sri Lanka. <span class="notice" style="display:inline-block;margin-top:10px">Draft prepared for review by your lawyer before publishing.</span></p></div>
+<section class="page-hero">
+  <div class="wrap">
+    <span class="eyebrow">Legal</span>
+    <h1>{{ title }}</h1>
+    <p class="lede">Last updated {{ updated }}. Governing law: Sri Lanka.</p>
+    <p class="notice">Draft prepared for review by your lawyer before publishing.</p>
+  </div>
+</section>
+<section class="section tight">
+  <div class="wrap">
   <div class="prose">
   {% if kind == 'privacy' %}
-    <h2>Who we are</h2><p>Jedru Apps (Pvt) Ltd ("Jedru", "we"), Sri Lanka, operates jedru.com and the Jedru customer portal and products (Vortex, iMonitor, Craft Studio). Contact: privacy@jedru.com.</p>
+    <h2>Who we are</h2><p>Jedru Apps (Pvt) Ltd ("Jedru", "we"), Sri Lanka, operates jedru.com and the Jedru customer portal and products (Vortex, iMonitor, Craft Studio, RapidAction). Contact: privacy@jedru.com.</p>
     <h2>What we collect</h2><ul><li>Account data: name, work email, organisation, role, password hash, sign-in method (email, Microsoft or Google).</li><li>Billing data: organisation address, tax ID, payment reference and last four card digits from PayHere. Full card numbers are never received by us.</li><li>Usage and device data: sign-in times, IP address, browser and device fingerprint, product features used, for security and support.</li><li>Product data you enter (recipes, batches, usage records, garment specifications). This belongs to your organisation.</li><li>iMonitor specifically records application usage and working time on PCs where your organisation installs the agent; the organisation is the data controller and is responsible for informing its staff.</li></ul>
     <h2>Why we use it</h2><p>To provide and secure the service, to bill you, to support you, to prevent licence abuse and to improve the products. We do not sell personal data and we do not use product data for advertising.</p>
     <h2>Retention</h2><p>Account and product data is kept while the organisation has an active trial or subscription and for 30 days after closure, then deleted. Invoices are kept for 7 years as required by law. Security logs are kept for 12 months.</p>
@@ -21,6 +29,7 @@
     <h2>Termination</h2><p>Either party may terminate on 30 days' notice. Jedru may suspend immediately for non-payment, licence abuse or security risk. On termination, data is available for export for 30 days.</p>
     <h2>Law</h2><p>These terms are governed by the laws of Sri Lanka; the courts of Colombo have exclusive jurisdiction.</p>
   {% endif %}
+  </div>
   </div>
 </section>
 {% endblock %}

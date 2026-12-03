@@ -15,7 +15,7 @@ RELATIVE = "--relative" in sys.argv  # relative links (for previews); default ab
 OUT = pathlib.Path(sys.argv[sys.argv.index("--out") + 1]) if "--out" in sys.argv else None
 
 PRODUCTS = [
-    dict(slug="vortex", url="vortex", nav="vortex", name="Vortex", abbr="V", grad="linear-gradient(135deg,#0ea5a4,#1f6fff)",
+    dict(slug="vortex", url="vortex", nav="vortex", name="Vortex", abbr="V", grad="linear-gradient(135deg,#0ea5a4,#1f6fff)", color="#0f766e", tint="#f0fdfa",
          category="Wash-plant chemical & recipe management",
          tagline="Chemical inventory and recipe management for garment wash plants. Dose accurately, track every gram, and keep recipes consistent across shifts.",
          bullets=["Live weighing-scale integration", "Recipe bank with approvals and versions", "Batch tracking from scan to dryer", "Stock, FEFO, MSDS and cost reports"],
@@ -33,7 +33,7 @@ PRODUCTS = [
          who_title="For wash plants that cannot afford a wrong batch",
          who="Garment and denim washing units, laundries serving multiple factories and development labs that need repeatable recipes across shifts and sites.",
          specs=[("Deployment", "Cloud (Jedru-hosted) or self-hosted"), ("Access", "Web, mobile browser, PWA"), ("Scale support", "Serial/USB weighing scales via local bridge"), ("Barcode", "Any USB or Bluetooth scanner"), ("Exports", "PDF, CSV, Excel"), ("Languages", "English")]),
-    dict(slug="imonitor", url="imonitor", nav="imonitor", name="iMonitor", abbr="iM", grad="linear-gradient(135deg,#1f6fff,#6d4dff)",
+    dict(slug="imonitor", url="imonitor", nav="imonitor", name="iMonitor", abbr="iM", grad="linear-gradient(135deg,#1f6fff,#6d4dff)", color="#0369a1", tint="#f0f9ff",
          category="Workforce productivity insight",
          tagline="A lightweight agent on each PC reports working hours and application usage to your dashboard, so you see how time and licences are really spent.",
          bullets=["Hours worked per person, per day", "Application and idle-time tracking", "Live view of who is working, idle or offline", "Shift, user, date and software reports"],
@@ -51,7 +51,7 @@ PRODUCTS = [
          who_title="For teams paying for expensive software seats",
          who="Design and programming offices, IT managers justifying licence renewals, and operations leaders who want attendance and productivity facts instead of estimates.",
          specs=[("Deployment", "On-premises server (Windows, SQL Server Express) or Jedru-hosted"), ("Agent", "Windows 10/11; macOS planned"), ("Network", "LAN only; outbound HTTP from agents"), ("Privacy", "Application names and active time only; no screenshots or keystrokes"), ("Reports", "PDF"), ("Languages", "English")]),
-    dict(slug="craftstudio", url="craft-studio", nav="craft", name="Craft Studio", abbr="CS", grad="linear-gradient(135deg,#e0538a,#6d4dff)",
+    dict(slug="craftstudio", url="craft-studio", nav="craft", name="Craft Studio", abbr="CS", grad="linear-gradient(135deg,#e0538a,#6d4dff)", color="#be185d", tint="#fdf2f8",
          category="Knitwear engineering",
          tagline="Knitwear engineering software. Enter garment shape, measurements and density; get the full flat-knit fashioning chart for any machine type.",
          bullets=["All machine gauges and garment shapes", "Grading by cm rules, every size in one click", "Fashioning rules you define", "Craft text ready for the knit room"],
@@ -69,6 +69,24 @@ PRODUCTS = [
          who_title="For knitwear factories and sample rooms",
          who="Flat-knit manufacturers, sample rooms and technical designers who build fashioning charts by hand today and need them faster, consistent and graded.",
          specs=[("Deployment", "Jedru-hosted or installed on your server"), ("Machines", "All flat-knit gauges; chart notation rows-needles-times"), ("Units", "cm; grading by cm steps"), ("Export", "Craft text, chart tables"), ("Languages", "English")]),
+    dict(slug="rapidaction", url="rapidaction", nav="rapid", name="RapidAction", abbr="RA", grad="linear-gradient(135deg,#f59e0b,#e0538a)", color="#b45309", tint="#fffbeb",
+         category="Time & Action (T&A) control",
+         tagline="Time & Action control for apparel orders. Every delay is pushed through the critical path, so each team sees which orders will miss ex-factory and what to fix first.",
+         bullets=["Critical-path projection to ex-factory", "Gaps, overdue milestones and actions", "Spreadsheet-style T&A grid and board", "Imports the Excel T&As you already use"],
+         headline="Know which orders will miss ex-factory, and why, before your customer does.",
+         lede="RapidAction holds the T&A calendar of every style, pushes each delay through the chain of dependent milestones, and tells every team, every day, which orders are at risk, which milestone is causing it and who owns the fix.",
+         unit="user", unit_label="per user", usd=0, featured=False, short="Apparel T&A and critical-path control.",
+         plan_bullets=["Unlimited styles and milestones", "Critical-path projection and gap register", "T&A grid, board, templates and Excel import", "Delay, on-time and people reports", "Email support"],
+         features_title="From T&A calendar to the one fix that matters",
+         features=[("Command centre", "One screen that says how many styles will miss ex-factory, the most exposed one and the biggest cause, with a risk timeline, overdue actions, bottlenecks and a delay heatmap."),
+                   ("Critical-path projection", "Projected dates for every open milestone from plans, actuals and minimum lead times. Float absorbs small slips; the root driver on the critical path is named with its owner."),
+                   ("Gaps and actions", "Late and overdue milestones, out-of-sequence plans, missing dates and missed action deadlines, ranked by severity. Corrective actions with owners and deadlines."),
+                   ("T&A grid and board", "Edit like a spreadsheet: type dates, +3 to shift, paste blocks from Excel. The board shows every style against every milestone as one live master sheet."),
+                   ("Templates and Excel import", "Plan new styles backwards from ex-factory with templates, or import the T&A workbooks your teams already keep, matched to your milestone catalog."),
+                   ("Why time is lost", "Reports by root cause, milestone, customer and person, built from the full history of every date change, plus on-time delivery and re-planning trends.")],
+         who_title="For merchandising and planning teams who live by ex-factory",
+         who="Apparel and knitwear manufacturers, merchandisers and planning managers who track orders in Excel T&A sheets today and need to know which orders are slipping, and why, in time to recover them.",
+         specs=[("Deployment", "On-premises (Windows service, SQL Server Express) or Jedru-hosted"), ("Access", "Any browser; nothing to install on user PCs"), ("Organisations", "Multi-company, each with its own milestones, lead times and rules"), ("Import / export", "Excel T&A workbooks in, Excel out"), ("Roles", "Permission-based roles with optional customer restrictions"), ("Languages", "English")]),
 ]
 
 # ---- Pricing tiers (USD). annual = monthly*12 minus discount; "save" shown on the page.
@@ -94,10 +112,10 @@ TIERS = {
 }
 
 PAGES = [
-    ("index.html", "index.html", dict(title="Precision software for manufacturers", description="Jedru builds Vortex, iMonitor and Craft Studio: wash-plant chemical management, workforce productivity insight and knitwear engineering. Free 14-day trials.", nav="", path="/")),
-    ("quote/index.html", "quote.html", dict(title="Pricing tailored to you", description="Get a tailored quote for Vortex, iMonitor or Craft Studio. Tell us about your factory and a Jedru solutions specialist designs a plan around your budget within one business day.", nav="quote", path="/quote/")),
+    ("index.html", "index.html", dict(title="Software solutions for every business", description="Jedru designs, builds and supports software for organisations in any industry: custom systems, process automation, integrations and dashboards, plus ready-made products Vortex, iMonitor, Craft Studio and RapidAction.", nav="", path="/")),
+    ("quote/index.html", "quote.html", dict(title="Start a project", description="Tell Jedru what you need: a custom software solution, an integration, or a quote for Vortex, iMonitor, Craft Studio or RapidAction. A solutions specialist replies within one business day with a plan around your budget.", nav="quote", path="/quote/")),
     ("security/index.html", "security.html", dict(title="Security", description="How Jedru protects accounts, data and software: SSO, one session per user, trusted devices, signed entitlements, PayHere payments.", nav="security", path="/security/")),
-    ("company/index.html", "company.html", dict(title="Company", description="About Jedru, a manufacturing software company in Sri Lanka. Contact sales and support.", nav="company", path="/company/")),
+    ("company/index.html", "company.html", dict(title="Company", description="About Jedru, a Sri Lanka-based software solutions company serving every industry. Contact sales and support.", nav="company", path="/company/")),
     ("privacy/index.html", "legal.html", dict(title="Privacy policy", description="Jedru privacy policy.", nav="", path="/privacy/", kind="privacy", updated="11 October 2026")),
     ("terms/index.html", "legal.html", dict(title="Terms of service", description="Jedru terms of service, EULA and refund policy.", nav="", path="/terms/", kind="terms", updated="11 October 2026")),
 ]

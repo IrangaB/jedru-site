@@ -1,33 +1,49 @@
 {% extends "base.html" %}
 {% block body %}
-<section class="wrap phero">
-  <div class="grid">
+<section class="phero" style="--pc:{{ p.color }};--pt:{{ p.tint }}">
+  <div class="wrap grid">
     <div>
-      <span class="pill pill-blue">{{ p.category }}</span>
+      <div class="pid"><span class="picon">{{ p.abbr }}</span><span><b>{{ p.name }}</b><small>{{ p.category }}</small></span></div>
       <h1>{{ p.headline }}</h1>
       <p class="lede">{{ p.lede }}</p>
-      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:26px"><a class="btn btn-primary" href="{{ signup(p.slug) }}">Start 14-day free trial</a><a class="btn btn-ghost" href="{{ base }}quote/?product={{ p.slug }}#quote-form">Get a tailored quote</a></div>
-      <p class="muted" style="margin-top:14px;font-size:14px">No credit card. Every feature. After the trial, a plan priced around your team — ask for a quote any time.</p>
+      <div class="cta"><a class="btn btn-primary btn-lg" href="{{ signup(p.slug) }}">Start 14-day free trial</a><a class="btn btn-secondary btn-lg" href="{{ base }}quote/?product={{ p.slug }}#quote-form">Get a tailored quote</a></div>
+      <ul class="ticks-inline"><li>No credit card</li><li>Every feature</li><li>Priced around your team</li></ul>
     </div>
-    <div class="vidframe"><video controls playsinline preload="metadata" poster="{{ base }}media/{{ p.slug }}-poster.jpg"><source src="{{ base }}media/{{ p.slug }}-tour.mp4" type="video/mp4"></video></div>
+    <div class="frame">
+      <div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span class="url">app.jedru.com/{{ p.url }}</span></div>
+      <div class="screen"><video controls playsinline preload="metadata" poster="{{ base }}media/{{ p.slug }}-poster.jpg"><source src="{{ base }}media/{{ p.slug }}-tour.mp4" type="video/mp4"></video></div>
+    </div>
   </div>
 </section>
 
-<section class="wrap section tight">
-  <div class="section-head reveal"><span class="eyebrow">What it does</span><h2>{{ p.features_title }}</h2></div>
-  <div class="features">
-    {% for f in p.features %}<div class="feature reveal"><h4>{{ f[0] }}</h4><p>{{ f[1] }}</p></div>{% endfor %}
+<section class="section" style="--pc:{{ p.color }};--pt:{{ p.tint }}">
+  <div class="wrap">
+    <div class="section-head reveal"><span class="eyebrow">What it does</span><h2>{{ p.features_title }}</h2></div>
+    <div class="features">
+      {% for f in p.features %}<div class="feature reveal"><span class="fnum">{{ '%02d' % loop.index }}</span><h4>{{ f[0] }}</h4><p>{{ f[1] }}</p></div>{% endfor %}
+    </div>
   </div>
 </section>
 
-<section class="wrap section tight">
-  <div class="section-head reveal"><span class="eyebrow">Who it's for</span><h2>{{ p.who_title }}</h2><p>{{ p.who }}</p></div>
-  <div class="specs reveal">
-    {% for k, v in p.specs %}<div><span>{{ k }}</span><span>{{ v }}</span></div>{% endfor %}
+<section class="section band">
+  <div class="wrap split">
+    <div class="section-head reveal"><span class="eyebrow">Who it's for</span><h2>{{ p.who_title }}</h2><p>{{ p.who }}</p></div>
+    <dl class="specs reveal">
+      {% for k, v in p.specs %}<div><dt>{{ k }}</dt><dd>{{ v }}</dd></div>{% endfor %}
+    </dl>
   </div>
 </section>
 
-<section class="wrap section tight">
-  <div class="cta-band reveal"><div><h2>Try {{ p.name }} free for 14 days.</h2><p>Every feature, no card, cancel any time.</p></div><a class="btn btn-onnavy" href="{{ signup(p.slug) }}">Start free trial</a></div>
+<section class="section">
+  <div class="wrap">
+    <div class="cta-panel reveal">
+      <h2>Try {{ p.name }} free for 14 days.</h2>
+      <p>Every feature, no card, cancel any time.</p>
+      <div class="cta"><a class="btn btn-primary btn-lg" href="{{ signup(p.slug) }}">Start free trial</a><a class="btn btn-secondary btn-lg" href="{{ base }}quote/?product={{ p.slug }}#quote-form">Talk to us</a></div>
+    </div>
+    <nav class="other-products" aria-label="Other products">
+      {% for o in products if o.slug != p.slug %}<a href="{{ base }}{{ o.url }}/" style="--pc:{{ o.color }};--pt:{{ o.tint }}"><span class="picon">{{ o.abbr }}</span><span><small>Also from Jedru</small><b>{{ o.name }}</b> · {{ o.short }}</span><i aria-hidden="true">→</i></a>{% endfor %}
+    </nav>
+  </div>
 </section>
 {% endblock %}
